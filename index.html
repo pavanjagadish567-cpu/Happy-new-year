@@ -2,62 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Happy New Year Family</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;font-family:'Fredoka',sans-serif;background:radial-gradient(ellipse at top,#1b1055,#0a0620 55%,#05030f);color:#fff}
-#c{position:fixed;inset:0;z-index:1;pointer-events:none}
-#swing{position:fixed;top:0;left:50%;z-index:5;transform-origin:top center;transform:translateX(-50%);animation:sw 3s ease-in-out infinite alternate}
-#swing.drag{animation:none}
-@keyframes sw{from{transform:translateX(-50%) rotate(-2.5deg)}to{transform:translateX(-50%) rotate(2.5deg)}}
-#string{width:5px;margin:0 auto;border-radius:99px;background:repeating-linear-gradient(#ffd94d 0 8px,#ff9d2e 8px 16px);box-shadow:0 0 12px #ffb52e;cursor:grab;touch-action:none}
-#handle{width:76px;height:76px;margin:-6px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb52e 55%,#ff7a1a);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 8px 28px #ff9d2e99;cursor:grab;touch-action:none;user-select:none}
-#hint{position:fixed;left:0;right:0;top:60vh;text-align:center;z-index:6;font-size:17px;font-weight:600;color:#ffe9a8;text-shadow:0 2px 12px #000;animation:b .8s ease-in-out infinite alternate;pointer-events:none;transition:opacity .4s}
-@keyframes b{from{transform:translateY(0)}to{transform:translateY(10px)}}
-#text{position:fixed;top:24vh;left:0;right:0;text-align:center;z-index:4;opacity:0;transform:scale(0) rotate(-6deg);pointer-events:none}
-#text.show{animation:pop .9s cubic-bezier(.2,1.6,.3,1) forwards}
-@keyframes pop{to{opacity:1;transform:scale(1) rotate(0)}}
-.happy{font-family:'Great Vibes',cursive;font-size:clamp(58px,17vw,110px);line-height:1;background:linear-gradient(#fff3b0,#ffb52e,#ff5e8a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #ff9d2e66)}
-.ny{font-size:clamp(44px,13vw,92px);font-weight:700;letter-spacing:2px;line-height:1.1;background:linear-gradient(#fff,#ffe9a8 45%,#ffb52e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #ff9d2e55)}
-#text p{margin-top:14px;font-size:clamp(17px,5vw,24px);font-weight:600;color:#ffe9a8;text-shadow:0 2px 14px #000}
-#text .from{font-size:14px;color:#ffffffbb;font-weight:400}
-#replay{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:7;border:none;padding:11px 22px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;background:linear-gradient(#ffb52e,#ff7a1a);color:#2a1400;opacity:0;pointer-events:none;transition:opacity .4s}
-#replay.on{opacity:1;pointer-events:auto}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;overflow:hidden;height:100vh}
+video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1{font-size:clamp(42px,12vw,90px);line-height:1.05;text-shadow:0 0 25px #ffcc00,0 4px 20px #000}
+.sub{font-size:clamp(20px,6vw,34px);margin-top:14px;text-shadow:0 2px 12px #000}
+.from{font-size:clamp(18px,5vw,28px);margin-top:26px;color:#ffe082;text-shadow:0 2px 12px #000}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div id="swing"><div id="string"></div><div id="handle">👇</div></div>
-<div id="hint">String ni kinda drag chey ✨</div>
-<div id="text">
-<div class="happy">Happy</div>
-<div class="ny">NEW YEAR</div>
-<p>Family andaru ki ❤️</p>
-<p class="from">From Papolu Family</p>
+<video autoplay muted loop playsinline src="VID_20261231_215022_394.mp4"></video>
+<div class="overlay">
+<h1>Happy<br>NEW YEAR</h1>
+<div class="sub">Family andaru ki</div>
+<div class="from">From Papolu Family</div>
 </div>
-<button id="replay">Malli Chudu 🎆</button>
-<script>
-const swing=document.getElementById('swing'),str=document.getElementById('string'),handle=document.getElementById('handle'),hint=document.getElementById('hint'),text=document.getElementById('text'),replay=document.getElementById('replay'),cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let len=Math.round(innerHeight*0.42),init=len,drag=false,sy=0,sl=0,started=false,timer=null,W,H,rockets=[],parts=[];
-function render(){str.style.height=len+'px'}
-render();
-function spring(){str.style.transition='height .45s cubic-bezier(.2,1.4,.3,1)';len=init;render();setTimeout(()=>str.style.transition='',480)}
-function down(e){if(started)return;drag=true;swing.classList.add('drag');sy=e.clientY;sl=len;str.style.transition='none';e.preventDefault()}
-function move(e){if(!drag)return;len=Math.max(110,Math.min(innerHeight*0.72,sl+e.clientY-sy));render()}
-function up(){if(!drag)return;drag=false;swing.classList.remove('drag');if(len>init+130)celebrate();else spring()}
-[str,handle].forEach(el=>el.addEventListener('pointerdown',down));
-addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
-addEventListener('resize',()=>{resize();init=Math.round(innerHeight*0.42);if(!started){len=init;render()}});
-resize();
-const COL=['#ffd94d','#ff5e8a','#4dc9ff','#7cff6b','#c04dff','#ff8a3d','#fff'];
-function launch(){rockets.push({x:Math.random()*W,y:H+10,vy:-(9+Math.random()*5),vx:(Math.random()-.5)*2,t:H*(0.18+Math.random()*0.35),c:COL[Math.random()*COL.length|0]})}
-function boom(r){for(let i=0;i<70;i++){const a=Math.random()*6.28,s=1+Math.random()*5;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.008+Math.random()*.015,c:r.c,s:1.5+Math.random()*2.5})}}
-function loop(){ctx.clearRect(0,0,W,H);rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;ctx.beginPath();ctx.arc(r.x,r.y,3,0,7);ctx.fillStyle=r.c;ctx.fill();if(r.y<=r.t){boom(r);return false}return true});parts=parts.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.99;p.l-=p.d;if(p.l<=0)return false;ctx.globalAlpha=Math.max(p.l,0);ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,7);ctx.fillStyle=p.c;ctx.fill();ctx.globalAlpha=1;return true});requestAnimationFrame(loop)}
-function celebrate(){if(started)return;started=true;hint.style.opacity='0';text.classList.add('show');replay.classList.add('on');loop();launch();setTimeout(launch,250);setTimeout(launch,500);timer=setInterval(launch,550)}
-replay.onclick=()=>{started=false;text.classList.remove('show');replay.classList.remove('on');hint.style.opacity='1';clearInterval(timer);rockets=[];parts=[];ctx.clearRect(0,0,W,H);len=init;render()};
-</script>
 </body>
 </html>
